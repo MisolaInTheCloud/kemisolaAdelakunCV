@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kemisola A Adelakun — Cloud/DevOps Engineer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* GOLD & BLACK COLOR SCHEME */
+    :root {
+      --primary-gold: #D4AF37;
+      --light-gold: #F1E5AC;
+      --dark-gold: #B8860B;
+      --rich-black: #0A0A0A;
+      --dark-charcoal: #1A1A1A;
+      --medium-charcoal: #2D2D2D;
+      --light-charcoal: #3C3C3C;
+      --off-white: #F5F5F5;
+    }
+    
+    /* BASE STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: var(--off-white);
+      background: var(--rich-black);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 25%);
+      padding-top: 80px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, var(--primary-gold) 0%, var(--light-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    
+    h2 {
+      font-size: 1.6rem;
+      color: var(--light-gold);
+      margin-bottom: 1.5rem;
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      color: var(--primary-gold);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--dark-gold);
+      position: relative;
+    }
+    
+    h3::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--primary-gold);
+    }
+    
+    h4 {
+      font-size: 1.2rem;
+      color: var(--light-gold);
+      margin-bottom: 0.3rem;
+    }
+    
+    p, li {
+      color: rgba(245, 245, 245, 0.9);
+    }
+    
+    a {
+      color: var(--primary-gold);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    a:hover {
+      color: var(--light-gold);
+      text-decoration: underline;
+    }
+    
+    /* NAVBAR */
+    .navbar {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid var(--dark-gold);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+    
+    .nav-brand {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-gold);
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-brand::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: var(--primary-gold);
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.8rem;
+    }
+    
+    .nav-links a {
+      color: var(--off-white);
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-links li:last-child a {
+      background: linear-gradient(135deg, var(--primary-gold) 0%, var(--dark-gold) 100%);
+      color: var(--rich-black) !important;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    
+    .nav-links li:last-child a:hover {
+      background: linear-gradient(135deg, var(--light-gold) 0%, var(--primary-gold) 100%);
+      text-decoration: none;
+    }
+    
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      padding: 2.5rem;
+      background: var(--dark-charcoal);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--light-charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold), var(--dark-gold));
+    }
+    
+    .profile-container {
+      margin: 0 auto 1.5rem;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--primary-gold);
+      padding: 5px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+      overflow: hidden;
+    }
+    
+    .profile-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+    header p {
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    
+    header p span {
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    header i {
+      color: var(--primary-gold);
+      margin-right: 0.5rem;
+    }
+    
+    /* SECTIONS */
+    section {
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: var(--dark-charcoal);
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--light-charcoal);
+    }
+    
+    /* SKILLS GRID */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    
+    .skills-grid span {
+      background: linear-gradient(145deg, var(--medium-charcoal), var(--dark-charcoal));
+      padding: 0.9rem 1.2rem;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 500;
+      border-left: 4px solid var(--primary-gold);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .skills-grid span:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), 0 0 15px rgba(212, 175, 55, 0.2);
+      border-left: 4px solid var(--light-gold);
+    }
+    
+    /* PROJECTS & LISTS */
+    section ul {
+      list-style: none;
+    }
+    
+    section li {
+      margin-bottom: 0.9rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    
+    section li::before {
+      content: '•';
+      color: var(--primary-gold);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    
+    #projects li {
+      margin-bottom: 1.2rem;
+    }
+    
+    #projects a {
+      display: block;
+      padding: 0.8rem 1rem;
+      background: var(--medium-charcoal);
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+    
+    #projects a:hover {
+      background: var(--light-charcoal);
+      border-left: 3px solid var(--primary-gold);
+      text-decoration: none;
+      transform: translateX(5px);
+    }
+    
+    /* JOB EXPERIENCE */
+    .job {
+      margin-bottom: 2.2rem;
+      padding: 1.8rem;
+      border-radius: 8px;
+      background: var(--medium-charcoal);
+      border-left: 4px solid var(--primary-gold);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .job:hover {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), 0 0 15px rgba(212, 175, 55, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .meta {
+      font-style: italic;
+      color: var(--light-gold);
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    
+    .job ul {
+      margin-top: 0.8rem;
+    }
+    
+    /* FOOTER */
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--light-charcoal);
+      color: var(--light-gold);
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--medium-charcoal);
+      color: var(--primary-gold);
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary-gold);
+      color: var(--rich-black);
+      transform: translateY(-3px);
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 1.2rem;
+        font-size: 0.9rem;
+      }
+      
+      h1 {
+        font-size: 2.3rem;
+      }
+      
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 1rem;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+      }
+      
+      .nav-brand {
+        margin-bottom: 1rem;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+      
+      body {
+        padding-top: 140px;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      header, section {
+        padding: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding-top: 180px;
+      }
+      
+      .nav-links {
+        gap: 0.5rem;
+      }
+      
+      .nav-links li:last-child a {
+        padding: 0.5rem 0.8rem;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .profile-container {
+        width: 120px;
+        height: 120px;
+      }
+    }
+    
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    section {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    section:nth-child(6) { animation-delay: 0.6s; }
+    
+    /* SCROLLBAR STYLING */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--dark-charcoal);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-gold);
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--light-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">Kemisola Adelakun</div>
+      <ul class="nav-links">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certs">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="KemisolaAdelakunCV.pdf" download><i class="fas fa-download"></i> Download CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="profile-container">
+        <img src="profile.jpg" alt="Kemisola Adelakun">
+      </div>
+      <h1>Kemisola A Adelakun</h1>
+      <h2>Technical CRM Manager → Cloud / DevOps Engineer</h2>
+      <p>
+        <span><i class="fas fa-envelope"></i> <a href="mailto:misolakhemmy@gmail.com">misolakhemmy@gmail.com</a></span>
+        <span><i class="fas fa-phone"></i> 08036477871</span>
+        <span><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/kemisola-adelakun-aanu/" target="_blank">LinkedIn</a></span>
+        <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+      </p>
+    </header>
+
+    <!-- SUMMARY -->
+    <section id="summary">
+      <h3>Professional Summary</h3>
+      <p>
+        Technical CRM Manager and Digital Marketer transitioning into cloud computing, with 8+ years of experience in customer engagement, project leadership, and data-driven strategies. 
+        AWS Certified Solutions Architect (SAA) and Cloud Practitioner (CP), with hands-on expertise in designing scalable cloud solutions. 
+        Authored 30+ technical projects bridging CRM systems, automation, and cloud architecture. 
+        Passionate about leveraging cloud technologies to deliver transformative digital experiences.
+      </p>
+    </section>
+
+    <section id="journey">
+  <h3>My Transitioning Journey</h3>
+  <div class="journey-steps">
+    <div class="step">
+      <h4>Digital Marketing</h4>
+      <p>Right after School, I started my career in Digital Marketing, but I was always asking myself: how do we retain all the customers we spend so much money on to acquire? That curiosity led me into CRM, and it’s a space I’ve truly grown in.</p></div>
+    <div class="step">
+      <h4>Technical CRM Leadership</h4>
+      <p>Since my Transition to Technical CRM, I’ve built CRM departments from scratch in two iGaming startups, led customer lifecycle strategies end-to-end, and worked across tools like SendGrid, CustomerIO, FastTrack, MailChimp, and XtremePush. I have built and led CRM teams, architected automation workflows, and improved retention & engagement in the iGaming industry.</p>
+    </div>
+    <div class="step">
+      <h4>Cloud Engineering/DevOps Engineer</h4>
+      <p>As a CRM Manager, I have had late nights debugging CRM flows, wondering why a trigger didn’t fire. I kept asking the Account Manager questions, so many that it started to feel embarrassing.
+<br>
+Then I realised:
+ - It wasn’t me.
+ - It wasn’t my setup.
+ - It was the backend. <br>
+
+I didn’t want to keep asking: “Why didn’t this work?” I wanted to be the one saying: “Here’s how to fix it.” <br>
+I transitioned into cloud computing, earning 2 AWS certifications and delivering 30+ hands-on projects in DevOps and automation.</p>
+    </div>
+  </div>
+</section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h3>Skill Highlights</h3>
+      <div class="skills-grid">
+        <span>AWS Services </span>
+        <span>CRM Tools (FastTrack, Customerio, XtremePush, Sendgrid, MailChimp)</span>
+        <span>Terraform (IaC)</span>
+        <span>CI/CD (GitHub Actions)</span>
+        <span>Docker, Kubernetes (basic)</span>
+        <span>A/B Testing & Optimization</span>
+        <span>Project Management</span>
+        <span>Technical Integrations</span>
+        <span>HTML/CSS</span>
+        <span>Marketing Automation</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h3>Key Projects</h3>
+      <ul>
+        <li><a href="https://dev.to/misolainthecloud/devops-project-1-connect-a-github-repo-with-aws-125l" target="_blank">Connect a GitHub Repo with AWS</a></li>
+        <li><a href="https://dev.to/misolainthecloud/launch-a-kubernetes-cluster-3695" target="_blank">Launch a Kubernetes Cluster</a></li>
+        <li><a href="https://dev.to/misolainthecloud/set-up-kubernetes-deployment-n3a" target="_blank">Set Up Kubernetes Deployment</a></li>
+        <li><a href="https://dev.to/misolainthecloud/task-configuring-nginx-web-server-on-amazon-ec2-instance-using-ubuntu-server-4o9p" target="_blank">Configure Nginx Web Server on EC2 (Ubuntu)</a></li>
+        <li><a href="https://www.linkedin.com/posts/kemisola-adelakun-aanu_legendary-aws-devops-codebuild-updated-activity-7305965008834674689-f0ss" target="_blank">Continuous Integration with CodeBuild</a></li>
+      </ul>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h3>Professional Experience</h3>
+
+      <div class="job">
+        <h4>CRM & CSM Manager — GinjaBet</h4>
+        <span class="meta">Jan 2025 – Present | Lagos, Nigeria</span>
+        <ul>
+          <li>CRM Campaigns: Develop, execute, and optimize CRM campaigns targeting key customer lifecycle stages, including acquisition, activation, retention, and churn prevention.</li>
+          <li>Customer Journeys: Design and manage customer journeys for sports betting, live casino, and virtual games, ensuring seamless user experiences across all touchpoints (email, SMS, push notifications, and in-app messaging).</li>
+          <li>Segmentation & Personalization: Work with cross-functional teams to define and standardize customer segments, tailoring messaging based on these segments to maximize engagement and LTV.</li>
+          <li>CMS Content Management: Manage CMS content updates, ensuring messaging is aligned with CRM campaigns are relevant to specific user segments, enhancing overall customer engagement.</li>
+          <li>Compliance & Responsible Gaming: Ensure all CRM campaigns comply with industry regulations and promote responsible gaming practices.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h4>Head, Technical CRM — betBonanza</h4>
+        <span class="meta">Dec 2019 – Present | Lagos, Nigeria</span>
+        <ul>
+          <li>Founded and scaled the department into a 4-person team.</li>
+          <li>Architected and executed automated workflows and A/B tests.</li>
+          <li>Boosted productivity by 25% and reduced costs by 25% via optimization.</li>
+          <li>Achieved 68% on-time loyalty rate through strategic CRM initiatives.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h4>Digital Marketer / Relationship Manager — Levit</h4>
+        <span class="meta">Jan 2018 – 2019 | Remote</span>
+        <ul>
+          <li>Reported on campaign engagement and derived product insights.</li>
+          <li>Managed client communications and satisfaction reviews.</li>
+          <li>Delivered performance reports and managed social platforms.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section id="certs">
+      <h3>Cloud Projects & Certifications</h3>
+      <ul>
+        <li>AWS Certified Solutions Architect – Associate (SAA) | 2024</li>
+        <li>AWS Certified Cloud Practitioner (CP) | 2024</li>
+      </ul>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h3>Education</h3>
+      <p><strong>Obafemi Awolowo University</strong> — BA.ED English, Sep 2016</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/kemisola-adelakun-aanu/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/MisolaInTheCloud" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://dev.to/misolainthecloud" target="_blank"><i class="fab fa-dev"></i></a>
+        <a href="mailto:misolakhemmy@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://x.com/Iam_Misola" target="_blank"><i class="fab fa-x"></i></a>
+      </div>
+      <p>© <span id="year"></span> Kemisola A Adelakun. All rights reserved.</p>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").innerText = new Date().getFullYear();
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
